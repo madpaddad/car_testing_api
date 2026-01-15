@@ -15,29 +15,15 @@ services:
   #   restart: unless-stopped
 
 
-  postgres:
-    image: postgres:13
-    container_name: car-classification-db
-    environment:
-      - POSTGRES_USER=car_user
-      - POSTGRES_PASSWORD=car_password
-      - POSTGRES_DB=car_classification
-    # volumes:
-      # - db_data:/var/lib/postgresql/data
-    ports:
-      - "5433:5432"  # Using port 5433 to avoid conflict
-    restart: unless-stopped
-
-  pgadmin:
-    image: dpage/pgadmin4:latest
-    container_name: car-classification-pgadmin
-    environment:
-      - PGADMIN_DEFAULT_EMAIL=admin@example.com
-      - PGADMIN_DEFAULT_PASSWORD=admin
-      - PGADMIN_CONFIG_SERVER_MODE=False
-      - PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED=False
-    ports:
-      - "5050:80"  # Access pgAdmin at http://localhost:5050
-    depends_on:
-      - postgres
-    restart: unless-stopped
+    postgres:
+      image: postgres:13
+      container_name: car-classification-db
+      environment:
+        - POSTGRES_USER=car_user
+        - POSTGRES_PASSWORD=car_password
+        - POSTGRES_DB=car_classification
+      # volumes:
+        # - db_data:/var/lib/postgresql/data
+      ports:
+        - "5433:5432"  # Using port 5433 to avoid conflict
+      restart: unless-stopped
