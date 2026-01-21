@@ -12,9 +12,9 @@ import os
 # Car classes that the model predicts (from ImageFolder)
 CAR_CLASSES = [
     "Audi",
-    "BMW",
-    "Lamborghini",
-    "Mercedes"
+    "Swift",
+    "Tota Safari",
+    "Toyota Innova"
 ]
 
 
