@@ -16,7 +16,9 @@ from schemas.prediction import (
     PredictResponse,
     StatsResponse
 )
-from services.mock_model import get_model
+# Switch between mock and real model
+# from services.mock_model import get_model  # Mock model for testing
+from services.real_model import get_model  # Real PyTorch model
 
 # Create FastAPI app
 app = FastAPI(
@@ -46,7 +48,12 @@ ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".bmp"}
 async def startup_event():
     """Initialize database on startup"""
     print("🚀 Starting Car Classification API...")
-    init_db()
+    try:
+        init_db()
+        print("✅ Database connected!")
+    except Exception as e:
+        print(f"⚠️  Database not available: {e}")
+        print("⚠️  API will work but predictions won't be saved")
     print("✅ Application ready!")
 
 
